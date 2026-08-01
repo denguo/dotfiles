@@ -15,7 +15,7 @@
   };
 
   outputs = inputs@{ self, nix-darwin, nix-homebrew, home-manager, nixpkgs }: {
-    darwinConfigurations."mac" = nix-darwin.lib.darwinSystem {
+    darwinConfigurations."macbook-air-4" = nix-darwin.lib.darwinSystem {
       modules = [ 
         ./configuration.nix 
         nix-homebrew.darwinModules.nix-homebrew
@@ -23,7 +23,8 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.kunchen = import ./home.nix;
+          home-manager.backupFileExtension = "before-kunchenguid-dotfiles";
+          home-manager.users.dennisguo = import ./home.nix;
         }
       ];
     };

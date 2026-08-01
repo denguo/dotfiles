@@ -5,8 +5,8 @@ let
 in
 
 {
-  home.username = "kunchen";
-  home.homeDirectory = "/Users/kunchen";
+  home.username = "dennisguo";
+  home.homeDirectory = "/Users/dennisguo";
   home.stateVersion = "24.11";
   home.packages = with pkgs; [
     # cli i use constantly
@@ -20,6 +20,10 @@ in
     nerd-fonts.hack
   ];
   fonts.fontconfig.enable = true;
+  home.sessionPath = [
+    "/opt/homebrew/bin"
+    "/opt/homebrew/sbin"
+  ];
   home.sessionVariables.EDITOR = "nvim";
 
   programs.zsh = {
@@ -31,18 +35,36 @@ in
     '';
     shellAliases = {
       ".." = "cd ..";
+      "..." = "cd ../..";
+      "...." = "cd ../../..";
       add = "git add .";
-      push = "git push";
-      pull = "git pull";
-      m = "git switch main";
+      c = "clear";
+      g = "git";
+      ga = "git add";
+      gb = "git branch";
       cc = "claude --dangerously-skip-permissions";
-      co = "codex --full-auto";
+      co = "codex -- --full-auto";
+      gc = "git commit";
+      gca = "git commit --amend";
+      gco = "git checkout";
+      gd = "git diff";
+      gl = "git log --oneline --decorate --graph -20";
+      gp = "git pull";
+      gps = "git push";
+      gs = "git status --short --branch";
+      k = "kubectl";
+      l = "ls -lah";
+      m = "git switch main";
+      n = "nvim";
+      pull = "git pull";
+      push = "git push";
+      v = "nvim";
     };
   };
 
   programs.git.settings.user = {
-    name = "kunchenguid";
-    email = "kun@kunchenguid.com";
+    name = "Dennis Guo";
+    email = "dguo66@gmail.com";
   };
 
   programs.starship = {
