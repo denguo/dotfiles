@@ -49,6 +49,7 @@
       "docker-credential-helper"
       "gh"
       "herdr"
+      "rtk"
       "supabase"
     ];
     casks = [
