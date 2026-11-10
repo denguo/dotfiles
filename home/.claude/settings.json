@@ -1,24 +1,125 @@
 {
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "model": "sonnet",
+  "effortLevel": "high",
+  "autoCompactWindow": 400000,
+  "syncClaudeAiPlugins": false,
+  "syncClaudeAiSkills": false,
+  "skillOverrides": {
+    "brand-voice:discover-brand": "off",
+    "brand-voice:enforce-voice": "off",
+    "brand-voice:generate-guidelines": "off",
+    "brand-voice:brand-voice-enforcement": "off",
+    "brand-voice:guideline-generation": "off",
+    "design:accessibility-review": "off",
+    "design:design-critique": "off",
+    "design:design-handoff": "off",
+    "design:design-system": "off",
+    "design:research-synthesis": "off",
+    "design:user-research": "off",
+    "design:ux-copy": "off",
+    "engineering:architecture": "off",
+    "engineering:code-review": "off",
+    "engineering:debug": "off",
+    "engineering:deploy-checklist": "off",
+    "engineering:documentation": "off",
+    "engineering:incident-response": "off",
+    "engineering:standup": "off",
+    "engineering:system-design": "off",
+    "engineering:tech-debt": "off",
+    "engineering:testing-strategy": "off",
+    "productivity:memory-management": "off",
+    "productivity:start": "off",
+    "productivity:task-management": "off",
+    "productivity:update": "off",
+    "marketing:brand-review": "off",
+    "marketing:campaign-plan": "off",
+    "marketing:competitive-brief": "off",
+    "marketing:content-creation": "off",
+    "marketing:draft-content": "off",
+    "marketing:email-sequence": "off",
+    "marketing:performance-report": "off",
+    "marketing:seo-audit": "off",
+    "cowork-plugin-management:cowork-plugin-customizer": "off",
+    "cowork-plugin-management:create-cowork-plugin": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:francesfeelslike-content": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:viral-script-engine": "off",
+    "anthropic-skills:xlsx": "off",
+    "code-review": "off",
+    "simplify": "off",
+    "init": "off",
+    "security-review": "off",
+    "loop": "off",
+    "schedule": "off",
+    "fewer-permission-prompts": "off",
+    "keybindings-help": "off",
+    "claude-api": "off",
+    "claude-in-chrome": "off",
+    "plugin-authoring": "off",
+    "quest": "off",
+    "run": "name-only",
+    "artifact-diagramming": "name-only",
+    "artifact-capabilities": "name-only"
+  },
   "statusLine": {
     "type": "command",
     "command": "input=$(cat); model=$(echo \"$input\" | jq -r '.model.display_name'); used=$(echo \"$input\" | jq -r '.context_window.used_percentage // empty'); if [ -n \"$used\" ]; then printf \"%s | ctx: %.0f%% used\" \"$model\" \"$used\"; else printf \"%s\" \"$model\"; fi"
   },
   "enabledPlugins": {
-    "swift-lsp@claude-plugins-official": true
+    "swift-lsp@claude-plugins-official": false,
+    "model-router@model-router": true
   },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "rtk hook claude"
-          }
-        ]
+  "extraKnownMarketplaces": {
+    "model-router": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/dennisguo/workplace/model-router"
       }
-    ]
+    }
   },
   "tui": "fullscreen",
-  "theme": "dark-ansi"
+  "theme": "dark-ansi",
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: private (denguo/personal-finance-dashboard, via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: default branch unknown (origin/HEAD unset); no protected branches listed via gh (rulesets not queryable here)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo (denguo/personal-finance-dashboard) and its origin remote only (no additional orgs configured)",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: `data/` directory (git-ignored, holds real financial/portfolio JSON snapshots per person) — personal financial data, share only with the account owner; keep out of commits and any remote/public surface",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (personal/hobby — local personal finance dashboard project)",
+      "**Trusted repo**: /Users/dennisguo/workplace/personal-finance-dashboard (origin: https://github.com/denguo/personal-finance-dashboard.git, private)",
+      "**Org-specific CLIs**: None configured",
+      "routine under data/ prefix: treated as sensitive local data, not an org-trusted working prefix"
+    ]
+  }
 }
